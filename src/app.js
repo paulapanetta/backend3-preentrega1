@@ -17,18 +17,23 @@ import loggerTest from "./routes/loggerTest.js";
 
 import { swaggerSpecs, swaggerUiMiddleware } from "./config/swagger.js";
 
+import compression from "compression";
+
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 8080;
-const connection = mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => logger.info("Conectado con Mongo Atlas"))
-  .catch((err) => logger.error("Error de coneccion con MongoDB", err));
+
+// const PORT = process.env.PORT || 8080;
+
+// const connection = mongoose
+//   .connect(process.env.MONGO_URI)
+//   .then(() => logger.info("Conectado con Mongo Atlas"))
+//   .catch((err) => logger.error("Error de coneccion con MongoDB", err));
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(addLogger);
+app.use(compression());
 
 app.use(
   "/api/docs",
@@ -51,4 +56,5 @@ app.get("/", (req, res) => {
 
 app.use(errorHandler);
 
-app.listen(PORT, () => logger.info(`Listening on ${PORT}`));
+// app.listen(PORT, () => logger.info(`Listening on ${PORT}`));
+export default app;
